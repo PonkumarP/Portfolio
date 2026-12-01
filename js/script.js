@@ -629,11 +629,11 @@ function initContactForm() {
     const message = msgInput.value.trim();
 
     const waText = encodeURIComponent(
-      `New Portfolio Message*\n\n` +
-      `Name    :* ${name}\n` +
-      `Email.  :* ${email}\n` +
-      `Subject :* ${subject}\n\n` +
-      `Message :*\n${message}`
+      `New Portfolio Message\n\n` +
+      `Name    : ${name}\n` +
+      `Email   : ${email}\n` +
+      `Subject : ${subject}\n\n` +
+      `Message : \n${message}`
     );
 
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`, '_blank');
