@@ -427,7 +427,7 @@ body.cursor-out #cursor-ring { opacity: 0; }
 @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(1.1); } }
 
 .hero-title {
-  font-size: clamp(1.75rem, 5vw, 3.75rem);
+  font-size: clamp(1.75rem, 3.5vw, 3rem);
   font-weight: 900; line-height: 1.15;
   white-space: normal;
   word-break: keep-all;
@@ -659,6 +659,8 @@ body.cursor-out #cursor-ring { opacity: 0; }
 .skill-icon.css      { background: rgba(59,130,246,0.15); color: #3b82f6; }
 .skill-icon.react    { background: rgba(6,182,212,0.15);  color: var(--accent); }
 .skill-icon.node     { background: rgba(34,197,94,0.15);  color: #22c55e; }
+.skill-icon.fastapi  { background: rgba(5,150,105,0.15);  color: #059669; }
+.skill-icon.django   { background: rgba(34,197,94,0.15);  color: #22c55e; }
 .skill-icon.mysql    { background: rgba(6,182,212,0.15);  color: var(--accent); }
 .skill-icon.postgresql { background: rgba(51,103,145,0.18); color: #336791; }
 .skill-icon.mongo    { background: rgba(34,197,94,0.15);  color: #22c55e; }
@@ -1221,7 +1223,7 @@ body.cursor-out #cursor-ring { opacity: 0; }
   /* Hero */
   .hero-container { gap: 1.5rem; }
   .hero-avatar-wrapper { width: 180px; height: 180px; }
-  .hero-title { font-size: clamp(1.5rem, 4vw, 2.5rem); }
+  .hero-title { font-size: clamp(1.5rem, 3vw, 2.25rem); }
   .hero-description { font-size: 0.9rem; }
   .hero-badge-float { display: none; }
   .hero-code-snippet { font-size: 0.68rem; padding: 0.875rem; }

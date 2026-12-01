@@ -398,7 +398,7 @@ function initTypewriter() {
     'Final-Year Engineering Student',
     'Aspiring Software Engineer',
     'AI/ML Enthusiast',
-    'Full Stack Developer',
+    'Python Developer',
     'Problem Solver',
     'Open Source Contributor'
   ];
@@ -600,13 +600,7 @@ function initTestimonialSlider() {
 }
 
 /* ══════════════════════════════════════════
-   13. CONTACT FORM  —  EmailJS integration
-   Setup once at https://emailjs.com :
-     1. Create account → Add Email Service (Gmail)
-     2. Create Email Template with variables:
-        {{from_name}}, {{reply_to}}, {{subject}}, {{message}}
-     3. Set "To Email" in template to ponkumarp143@gmail.com
-     4. Replace the three IDs below with your own values
+   13. CONTACT FORM  —  WhatsApp redirect
 ══════════════════════════════════════════ */
 function initContactForm() {
   const form       = document.getElementById('contactForm');
@@ -615,14 +609,7 @@ function initContactForm() {
   const errorMsg   = document.getElementById('formErrorMsg');
   if (!form) return;
 
-  // ── EmailJS credentials ────────────────────────────────────────
-  const EMAILJS_PUBLIC_KEY  = 'YOUR_EMAILJS_PUBLIC_KEY';   // e.g. "abc123XYZ"
-  const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';           // e.g. "service_xxxxxx"
-  const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';          // e.g. "template_xxxxxx"
-  // ────────────────────────────────────────────────────────────────
-
-  // Initialise EmailJS once
-  if (window.emailjs) emailjs.init(EMAILJS_PUBLIC_KEY);
+  const WHATSAPP_NUMBER = '919342189432'; // international format, no +
 
   const nameInput  = document.getElementById('name');
   const emailInput = document.getElementById('email');
@@ -632,51 +619,29 @@ function initContactForm() {
   emailInput?.addEventListener('input', validateEmail);
   msgInput?.addEventListener('input',   validateMessage);
 
-  form.addEventListener('submit', async (e) => {
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!validateName() || !validateEmail() || !validateMessage()) return;
 
-    const btnText    = submitBtn.querySelector('.btn-text');
-    const btnLoading = submitBtn.querySelector('.btn-loading');
-    btnText.style.display    = 'none';
-    btnLoading.style.display = 'inline-flex';
-    submitBtn.disabled = true;
-    successMsg.style.display = 'none';
-    errorMsg.style.display   = 'none';
+    const name    = nameInput.value.trim();
+    const email   = emailInput.value.trim();
+    const subject = document.getElementById('subject')?.value.trim() || '(No subject)';
+    const message = msgInput.value.trim();
 
-    try {
-      // ── Build WhatsApp message ──────────────────────────────────
-      const name    = nameInput.value.trim();
-      const email   = emailInput.value.trim();
-      const subject = document.getElementById('subject')?.value.trim() || '(No subject)';
-      const message = msgInput.value.trim();
+    const waText = encodeURIComponent(
+      `New Portfolio Message*\n\n` +
+      `Name    :* ${name}\n` +
+      `Email.  :* ${email}\n` +
+      `Subject :* ${subject}\n\n` +
+      `Message :*\n${message}`
+    );
 
-      const waText = encodeURIComponent(
-        `📩 *New Portfolio Message*\n\n` +
-        `👤 *Name:* ${name}\n` +
-        `📧 *Email:* ${email}\n` +
-        `📌 *Subject:* ${subject}\n\n` +
-        `💬 *Message:*\n${message}`
-      );
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`, '_blank');
 
-      // Your WhatsApp number in international format (no + sign)
-      const WHATSAPP_NUMBER = '919342189432';
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`, '_blank');
-
-      successMsg.style.display = 'flex';
-      form.reset();
-      clearErrors();
-      setTimeout(() => { successMsg.style.display = 'none'; }, 6000);
-      // ─────────────────────────────────────────────────────────────
-    } catch (err) {
-      console.error('Send error:', err);
-      errorMsg.style.display = 'flex';
-      setTimeout(() => { errorMsg.style.display = 'none'; }, 8000);
-    } finally {
-      btnText.style.display    = '';
-      btnLoading.style.display = 'none';
-      submitBtn.disabled = false;
-    }
+    successMsg.style.display = 'flex';
+    form.reset();
+    clearErrors();
+    setTimeout(() => { successMsg.style.display = 'none'; }, 6000);
   });
 
   function validateName() {
